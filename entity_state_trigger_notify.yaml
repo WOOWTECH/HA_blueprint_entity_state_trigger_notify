@@ -3,6 +3,7 @@ blueprint:
   description: 任意實體狀態改變時，同步送出「持久通知 + notify.notify」；支援時間 / 星期條件與可選 Global Condition
   domain: automation
   author: WOOW TECH CO., LTD. - Matt
+  source_url: https://github.com/woowtech/ha-blueprints/blob/main/automation/entity_state_trigger_notify.yaml
 
   input:
     # ─── 觸發實體 ──────────────────────────
@@ -86,12 +87,12 @@ variables:
   _msg: !input notify_message
 
 # ─── 觸發：任意狀態改變 ───────────────────
-trigger:
-  - platform: state
+triggers:
+  - trigger: state
     entity_id: !input trigger_entities
 
 # ─── 條件：時間 / 星期 / Global ───────────
-condition:
+conditions:
   - condition: time
     after: !input after_this_time
     before: !input before_this_time
@@ -99,7 +100,7 @@ condition:
   - condition: !input global_conditions
 
 # ─── 動作 ────────────────────────────────
-action:
+actions:
   - variables:
       _entity: "{{ trigger.entity_id }}"
       _friendly: "{{ state_attr(_entity,'friendly_name') or _entity }}"
@@ -120,13 +121,15 @@ action:
         {% endif %}
 
   # ── 永久通知 ───────────────────────────
-  - service: persistent_notification.create
+  - alias: "建立持久通知"
+    action: persistent_notification.create
     data:
       title: "{{ _t_final }}"
       message: "{{ _m_final }}"
 
   # ── notify.notify 推播 ───────────────────
-  - service: notify.notify
+  - alias: "發送 notify.notify 推播"
+    action: notify.notify
     data:
       title: "{{ _t_final }}"
       message: "{{ _m_final }}"
