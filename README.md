@@ -21,7 +21,7 @@
 3. 點擊右下角「匯入藍圖」
 4. 輸入 URL：
    ```
-   https://github.com/woowtech/ha-blueprints/blob/main/automation/entity_state_trigger_notify.yaml
+   https://github.com/WOOWTECH/HA_blueprint_entity_state_trigger_notify/blob/main/entity_state_trigger_notify.yaml
    ```
 
 ### 方法二：手動安裝
@@ -101,9 +101,3 @@
 ## 作者
 
 **WOOW TECH CO., LTD.**
-- 作者：Matt
-- GitHub：[woowtech/ha-blueprints](https://github.com/woowtech/ha-blueprints)
-
-## 授權
-
-MIT License

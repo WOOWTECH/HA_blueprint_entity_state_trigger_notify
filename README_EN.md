@@ -21,7 +21,7 @@ Sends both persistent notification and notify.notify when any entity state chang
 3. Click "Import Blueprint" in the bottom right
 4. Enter URL:
    ```
-   https://github.com/woowtech/ha-blueprints/blob/main/automation/entity_state_trigger_notify.yaml
+   https://github.com/WOOWTECH/HA_blueprint_entity_state_trigger_notify/blob/main/entity_state_trigger_notify.yaml
    ```
 
 ### Method 2: Manual Installation
@@ -101,9 +101,3 @@ Only send notification when someone is home:
 ## Author
 
 **WOOW TECH CO., LTD.**
-- Author: Matt
-- GitHub: [woowtech/ha-blueprints](https://github.com/woowtech/ha-blueprints)
-
-## License
-
-MIT License
